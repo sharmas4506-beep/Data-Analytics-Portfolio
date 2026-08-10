@@ -1,0 +1,100 @@
+# 🍕 Pizza Sales Analysis — SQL + Excel Dashboard
+
+An end-to-end sales analytics project that turns a year of raw pizza order data into business insights using SQL for querying and Excel for interactive dashboarding.
+
+---
+
+## 📌 Project Overview
+
+This project analyzes transactional sales data from a pizza restaurant to answer key business questions around revenue, order behavior, and product performance. It follows a two-stage workflow:
+
+1. SQL Analysis — querying the raw `pizza_sales` table to calculate KPIs and uncover trends.
+2. Excel Dashboard — visualizing those findings in a single, interactive, decision-ready report.
+
+---
+
+## 🗃️ Dataset
+
+The dataset is a single table, `pizza_sales`, with one row per pizza sold:
+
+| Column | Description |
+|---|---|
+| `pizza_id` | Unique ID for the pizza line item |
+| `order_id` | ID of the order the pizza belongs to |
+| `pizza_name_id` | Unique identifier for the pizza variant (name + size) |
+| `quantity` | Number of units sold in that line item |
+| `order_date` | Date the order was placed |
+| `order_time` | Time the order was placed |
+| `unit_price` | Price per pizza |
+| `total_price` | `quantity × unit_price` |
+| `pizza_size` | S / M / L / XL / XXL |
+| `pizza_category` | Chicken, Classic, Supreme, or Veggie |
+| `pizza_ingredients` | Ingredients list |
+| `pizza_name` | Full pizza name |
+
+---
+
+## 🎯 Business Questions Answered (SQL)
+
+The [`pizza_sales_sql_file.sql`](./pizza_sales_sql_file.sql) script answers 11 core questions:
+
+1. Total revenue generated from all pizza sales
+2. Average order value (AOV)
+3. Total quantity of pizzas sold
+4. Total number of unique orders placed
+5. Average quantity of pizzas sold per order
+6. Daily order trend (orders by day of week)
+7. Hourly order trend (orders by hour of day)
+8. % revenue contribution by pizza category — January
+9. % revenue contribution by pizza size — Q1
+10. Total quantity sold by pizza category
+11. Top 5 best-selling pizzas by quantity
+
+Techniques used: aggregate functions (`SUM`, `COUNT DISTINCT`), date/time extraction (`TO_CHAR`, `DATE_PART`), correlated subqueries for percentage-of-total calculations, and `GROUP BY` / `ORDER BY` / `LIMIT` for ranking and segmentation.
+
+---
+
+## 📊 Excel Dashboard
+
+The [`pizza_sales_dashboard_excel.xlsx`](./pizza_sales_dashboard_excel.xlsx) workbook builds on the SQL findings with a single-page interactive dashboard, including:
+
+- KPI banner — Total Revenue, Avg Order Value, Total Pizzas Sold, Total Orders, Avg Pizzas per Order
+- Daily order trend — column chart by day of week
+- Hourly order trend — line chart by hour of day
+- Sales by category — donut chart (Chicken / Classic / Supreme / Veggie)
+- Sales by size — pie chart (Small / Medium / Large / X-Large / XX-Large)
+- Category volume — horizontal bar chart
+- Top 5 / Bottom 5 sellers — ranked bar charts
+- Quarter slicer — filters the entire dashboard by Q1–Q4
+- Narrative call-outs summarizing busiest days/times and best/worst performers
+
+---
+
+## 📈 Key Insights
+
+| Metric | Value |
+|---|---|
+| Total Revenue | $817,860.05 |
+| Average Order Value | $38.31 |
+| Total Pizzas Sold | 49,574 |
+| Total Orders | 21,350 |
+| Avg Pizzas per Order | 2.32 |
+
+- Orders peak on weekends, especially Friday and Saturday evenings.
+- Order volume spikes during lunch (12–1 PM) and dinner (4–8 PM).
+- Classic is the top-performing category by revenue and order count.
+- Large pizzas account for the largest share of total sales (45.89%).
+- The Classic Deluxe Pizza and The Barbecue Chicken Pizza are the top revenue and volume drivers.
+- The Brie Carre Pizza has the lowest revenue and fewest orders on the menu.
+
+---
+
+## 🛠️ Tools & Skills Used
+
+- SQL — data aggregation, correlated subqueries, date/time functions, ranking
+- Microsoft Excel — pivot tables, charts (column, line, donut, pie, bar), KPI cards, slicers
+- Dashboard Design — condensing multiple metrics and trends into one clear, decision-ready view
+
+---
+
+## 📁 Repository Structure
