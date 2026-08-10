@@ -1,0 +1,90 @@
+# 📱 Mobile Sales Dashboard — Power BI
+
+An interactive Power BI dashboard analyzing a year of mobile phone retail sales across Indian cities, covering revenue, transaction volume, customer satisfaction, and brand/product performance.
+
+---
+
+## 📌 Project Overview
+
+This project tracks mobile phone sales performance for three major brands using a single sales fact table connected to a fully interactive Power BI report. The dashboard supports both high-level executive reporting (KPIs, trends) and drill-down operational analysis (city, brand, payment method, day of week).
+
+---
+
+## 🗃️ Dataset
+
+The report is built on a single fact table, `Sales_Data`, containing transaction-level mobile sales records:
+
+| Field | Description |
+| :--- | :--- |
+| `Brand` | Mobile phone brand (Apple, OnePlus, Samsung) |
+| `Mobile Model` | Specific phone model sold |
+| `City` | City where the sale occurred |
+| `Day Name` | Day of the week the transaction occurred |
+| `Payment Method` | UPI, Debit Card, Cash, or Credit Card |
+| `Customer Ratings` | Customer rating for the transaction (1–5) |
+| `total_sales` | Revenue generated |
+| `total_unit_sold` | Number of units sold |
+| `Transactions` | Number of transactions |
+| `Average` | Average sale value |
+
+---
+
+## 📊 Dashboard Features
+
+The Power BI report is a single interactive page including:
+
+- KPI cards — Total Sales, Total Units Sold, Transactions, and Average sale value
+- Slicers — Brand, City, Day Name, and Payment Method, plus a month panel (January–December) for time filtering
+- Map visual — total sales by city across India, sized by sales volume
+- Line chart — total quantity sold by day across the reporting period
+- Funnel chart — distribution of customer ratings (1–5 stars)
+- Pie chart — share of transactions by payment method
+- Table — total sales, quantity, and transactions by brand, with totals
+- Bar chart — total sales ranked by mobile model
+- Trend chart — total sales by day name, highlighting weekly seasonality
+
+All visuals cross-filter dynamically based on slicer selections, allowing full interactive exploration of the data.
+
+---
+
+## 📈 Key Insights
+
+### Overall KPIs
+| Metric | Value |
+| :--- | :--- |
+| Total Sales | 769M |
+| Total Units Sold | 19K |
+| Transactions | 4K |
+| Average Sale | 40K |
+
+### Brand Performance
+| Brand | Total Sales | Quantity | Transactions |
+| :--- | :--- | :--- | :--- |
+| Apple | 5,95,72,004 | 1,430 | 280 |
+| OnePlus | 5,78,88,591 | 1,409 | 273 |
+| Samsung | 5,60,05,282 | 1,382 | 266 |
+| Total | 17,34,65,876 | 4,221 | 819 |
+
+### Summary Points
+- Apple leads in total sales, units sold, and transaction count, with OnePlus and Samsung close behind.
+- iPhone SE is the top-selling model (60M), followed by OnePlus (58M) and Galaxy Note (56M).
+- Customer ratings skew positive — the majority fall in the 4–5 star range.
+- UPI is the leading payment method (26.25%), closely followed by Credit Card (25.89%) and Cash (25.03%), with Debit Card at 22.83% — usage is fairly evenly split across all four methods.
+- Sales trend downward from Saturday (115M, highest) to Wednesday (105M, lowest), suggesting weekend shopping outperforms mid-week sales.
+
+---
+
+## 🛠️ Tools & Skills Used
+
+- Power BI Desktop — report design, data modeling, and visualization
+- DAX measures — KPI aggregation (total sales, units sold, transactions, average sale value)
+- Visuals — cards, map, line chart, funnel chart, pie chart, clustered bar chart, table, area/line trend charts
+- Slicers — Brand, City, Day Name, Payment Method, and Month for full cross-filtering
+
+---
+
+## 📁 Repository Structure
+
+```text
+├── mobile_sales_dashboard.pbix    # Power BI file — data model and interactive dashboard
+└── README.md                      # Project documentation
